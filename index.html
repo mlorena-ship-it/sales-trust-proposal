@@ -1,0 +1,780 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sales Trust — Sistem AI de Generare Lead-uri</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --blue:      #1A5DA6;
+      --blue-dark: #123F76;
+      --blue-mid:  #2170C4;
+      --blue-lite: #EBF3FC;
+      --blue-line: #C5DCF5;
+      --white:     #ffffff;
+      --off:       #F5F8FC;
+      --gray-dk:   #1E2D3D;
+      --gray-md:   #4A5568;
+      --gray-lt:   #8C9DB0;
+      --border:    #DDE6F0;
+      --green:     #16A34A;
+      --green-lt:  #F0FDF4;
+      --green-bd:  #BBF7D0;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--off);
+      color: var(--gray-dk);
+      line-height: 1.65;
+      font-size: 15px;
+    }
+
+    /* ── HERO ── */
+    .hero {
+      background: var(--blue-dark);
+      color: var(--white);
+      padding: 60px 40px 56px;
+      border-bottom: 4px solid var(--blue-mid);
+    }
+    .hero-inner { max-width: 760px; margin: 0 auto; }
+
+    .hero-badge {
+      display: inline-block;
+      background: rgba(255,255,255,0.1);
+      border: 1px solid rgba(255,255,255,0.25);
+      color: rgba(255,255,255,0.8);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 1.4px;
+      text-transform: uppercase;
+      padding: 5px 14px;
+      border-radius: 4px;
+      margin-bottom: 22px;
+    }
+
+    .hero h1 {
+      font-size: 40px;
+      line-height: 1.15;
+      margin-bottom: 16px;
+      font-weight: 900;
+      letter-spacing: -0.5px;
+      color: var(--white);
+    }
+    .hero h1 .accent { color: #7BBFFF; }
+
+    .hero-sub {
+      font-size: 16px;
+      color: rgba(255,255,255,0.65);
+      max-width: 560px;
+      font-weight: 400;
+      line-height: 1.6;
+    }
+
+    /* ── WRAPPER ── */
+    .page { max-width: 800px; margin: 0 auto; padding: 0 24px 80px; }
+
+    /* ── SECTION ── */
+    .section { margin-top: 56px; }
+
+    .section-label {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 1.8px;
+      text-transform: uppercase;
+      color: var(--blue-mid);
+      margin-bottom: 8px;
+    }
+
+    .section h2 {
+      font-size: 26px;
+      font-weight: 800;
+      color: var(--blue-dark);
+      margin-bottom: 16px;
+      line-height: 1.2;
+      letter-spacing: -0.3px;
+    }
+
+    p { margin-bottom: 14px; color: var(--gray-md); }
+
+    /* ── DIAGNOSIS BOX ── */
+    .diagnosis {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--blue-mid);
+      border-radius: 0 10px 10px 0;
+      padding: 26px 30px;
+      margin: 28px 0;
+    }
+    .diagnosis p {
+      font-size: 15.5px;
+      color: var(--gray-dk);
+      margin-bottom: 12px;
+    }
+    .diagnosis p:last-child { margin-bottom: 0; }
+
+    /* ── GAPS GRID ── */
+    .gaps-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin-top: 24px;
+    }
+    .gap-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 18px 20px;
+      display: flex;
+      gap: 14px;
+      align-items: flex-start;
+    }
+    .gap-num {
+      width: 28px; height: 28px;
+      background: var(--blue-dark);
+      color: var(--white);
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 700;
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+    .gap-body strong {
+      display: block;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--gray-dk);
+      margin-bottom: 4px;
+    }
+    .gap-body p { font-size: 13px; color: var(--gray-lt); margin: 0; }
+
+    /* ── PHASES ── */
+    .phases { margin-top: 32px; }
+
+    .phase {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      margin-bottom: 18px;
+      overflow: hidden;
+    }
+
+    .phase-header {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      padding: 22px 28px;
+      background: var(--blue-lite);
+      border-bottom: 1px solid var(--blue-line);
+    }
+
+    .phase-num {
+      width: 36px; height: 36px;
+      background: var(--blue-dark);
+      color: var(--white);
+      border-radius: 8px;
+      font-size: 16px;
+      font-weight: 800;
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .phase-meta { flex: 1; }
+    .phase-meta .phase-tag {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 1.2px;
+      text-transform: uppercase;
+      color: var(--blue-mid);
+      margin-bottom: 2px;
+    }
+    .phase-meta h3 {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--blue-dark);
+    }
+
+    .phase-time {
+      font-size: 12px;
+      background: var(--white);
+      color: var(--gray-lt);
+      border: 1px solid var(--border);
+      padding: 4px 12px;
+      border-radius: 20px;
+      white-space: nowrap;
+      font-weight: 500;
+    }
+
+    .phase-body { padding: 22px 28px; }
+    .phase-body > p {
+      font-size: 14.5px;
+      color: var(--gray-md);
+      margin-bottom: 16px;
+    }
+
+    .what-gets-built {
+      background: var(--off);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 16px 20px;
+      margin-bottom: 16px;
+    }
+    .what-gets-built .wgb-title {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: var(--blue-mid);
+      margin-bottom: 10px;
+    }
+    .what-gets-built ul { padding-left: 18px; }
+    .what-gets-built li {
+      font-size: 14px;
+      color: var(--gray-md);
+      margin-bottom: 7px;
+    }
+
+    .phase-result {
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+      padding: 14px 18px;
+      background: var(--green-lt);
+      border: 1px solid var(--green-bd);
+      border-radius: 8px;
+    }
+    .phase-result .icon { font-size: 15px; flex-shrink: 0; margin-top: 2px; }
+    .phase-result p { font-size: 13.5px; color: #166534; margin: 0; }
+
+    /* ── COST TABLE ── */
+    .cost-table {
+      width: 100%;
+      border-collapse: collapse;
+      background: var(--white);
+      border-radius: 10px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      margin-top: 20px;
+    }
+    .cost-table thead { background: var(--blue-dark); color: var(--white); }
+    .cost-table thead th {
+      padding: 13px 20px;
+      text-align: left;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+    .cost-table tbody tr { border-bottom: 1px solid var(--border); }
+    .cost-table tbody tr:last-child { border-bottom: none; }
+    .cost-table tbody td { padding: 13px 20px; font-size: 14px; }
+    .cost-table .tool-name { font-weight: 700; color: var(--gray-dk); }
+    .cost-table .tool-use { color: var(--gray-lt); font-size: 13px; }
+    .cost-table .cost-val { font-weight: 700; color: var(--blue-dark); }
+    .cost-table tfoot tr { background: var(--blue-lite); }
+    .cost-table tfoot td {
+      padding: 15px 20px;
+      font-weight: 800;
+      font-size: 15px;
+      color: var(--blue-dark);
+    }
+
+    /* ── MATH BOX ── */
+    .math-box {
+      background: var(--blue-dark);
+      border-radius: 12px;
+      padding: 32px 36px;
+      margin-top: 28px;
+      color: var(--white);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+    }
+    .math-item .math-label {
+      font-size: 11px;
+      color: rgba(255,255,255,0.5);
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      margin-bottom: 6px;
+    }
+    .math-item .math-num {
+      font-size: 30px;
+      font-weight: 900;
+      color: #7BBFFF;
+      line-height: 1;
+    }
+    .math-item .math-desc {
+      font-size: 13px;
+      color: rgba(255,255,255,0.55);
+      margin-top: 5px;
+    }
+    .math-divider {
+      grid-column: 1 / -1;
+      border: none;
+      border-top: 1px solid rgba(255,255,255,0.12);
+    }
+    .math-conclusion {
+      grid-column: 1 / -1;
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.15);
+      border-radius: 8px;
+      padding: 16px 20px;
+      font-size: 15px;
+      color: rgba(255,255,255,0.9);
+      font-weight: 500;
+      line-height: 1.55;
+    }
+
+    /* ── 90 ZILE ── */
+    .streams { margin-top: 24px; display: flex; flex-direction: column; gap: 16px; }
+    .stream-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 22px 26px;
+      display: flex;
+      gap: 18px;
+      align-items: flex-start;
+    }
+    .stream-icon {
+      width: 40px; height: 40px;
+      background: var(--blue-lite);
+      border-radius: 8px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 18px;
+      flex-shrink: 0;
+    }
+    .stream-body h4 {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--blue-dark);
+      margin-bottom: 6px;
+    }
+    .stream-body p { font-size: 13.5px; color: var(--gray-md); margin: 0; }
+
+    /* ── CTA ── */
+    .cta-section {
+      background: var(--blue-dark);
+      border-radius: 14px;
+      padding: 40px 40px;
+      margin-top: 52px;
+      color: var(--white);
+      text-align: center;
+    }
+    .cta-section h2 {
+      font-size: 24px;
+      font-weight: 800;
+      color: var(--white);
+      margin-bottom: 12px;
+      letter-spacing: -0.3px;
+    }
+    .cta-section > p {
+      color: rgba(255,255,255,0.65);
+      font-size: 15px;
+      max-width: 500px;
+      margin: 0 auto 28px;
+    }
+    .cta-questions {
+      text-align: left;
+      background: rgba(255,255,255,0.07);
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 10px;
+      padding: 22px 26px;
+      max-width: 500px;
+      margin: 0 auto;
+    }
+    .cta-questions .cta-q-title {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 1.2px;
+      text-transform: uppercase;
+      color: #7BBFFF;
+      margin-bottom: 14px;
+    }
+    .cta-questions ol { padding-left: 20px; }
+    .cta-questions li {
+      font-size: 14px;
+      color: rgba(255,255,255,0.8);
+      margin-bottom: 9px;
+    }
+
+    /* ── FOOTER ── */
+    .footer {
+      text-align: center;
+      padding: 32px 20px;
+      font-size: 12px;
+      color: var(--gray-lt);
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 600px) {
+      .hero h1 { font-size: 28px; }
+      .hero { padding: 44px 24px 40px; }
+      .gaps-grid { grid-template-columns: 1fr; }
+      .math-box { grid-template-columns: 1fr; }
+      .phase-header { flex-wrap: wrap; gap: 10px; }
+      .phase-time { font-size: 11px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-inner">
+    <span class="hero-badge">Propunere strategică · Mai 2026</span>
+    <h1>Un sistem AI de generare lead-uri<br/><span class="accent">construit pentru Sales Trust</span></h1>
+    <p class="hero-sub">
+      Cum transformi o comunitate activă și 14 ani de relații
+      într-un pipeline de clienți care funcționează independent de tine.
+    </p>
+  </div>
+</div>
+
+<div class="page">
+
+  <!-- SECTION 1 — DIAGNOSTIC -->
+  <div class="section">
+    <div class="section-label">Situația actuală</div>
+    <h2>Ce se întâmplă acum în Sales Trust</h2>
+
+    <div class="diagnosis">
+      <p>
+        Ai construit ceva ce puține firme de training reușesc: o comunitate reală.
+        40+ evenimente pe lună. Directori de procurare și de vânzări de la Vodafone, UiPath,
+        NEPI Rockcastle vin în mod constant în contact cu tine. Certificare ISM pe care
+        nimeni altcineva din România nu o poate oferi. 14 ani de relații care se transformă
+        în clienți atunci când sunt gata.
+      </p>
+      <p>
+        Afacerea funcționează. Aceasta nu este problema.
+      </p>
+      <p>
+        Problema este că funcționează <strong>exclusiv prin tine</strong>. Fiecare client
+        corporate nou a venit pentru că Madalina îl cunoștea deja, l-a întâlnit la un eveniment
+        sau a primit o introducere de la cineva din rețea. Nu există un sistem care rulează
+        în paralel. Pipeline-ul de vânzări este memoria ta și agenda ta de telefon.
+      </p>
+      <p>
+        Sales Trust vinde workshopuri de <strong>AI Prospecting</strong> și
+        <strong>AI Sales Conversations</strong> la €350 per persoană. Echipele de vânzări
+        din România plătesc pentru a învăța cum să folosească AI în pipeline-ul lor.
+        Propriul sistem de prospectare al Sales Trust este în totalitate manual.
+        De acolo începem.
+      </p>
+    </div>
+  </div>
+
+  <!-- SECTION 2 — GAPS -->
+  <div class="section">
+    <div class="section-label">Diagnostic</div>
+    <h2>7 goluri în generarea de lead-uri</h2>
+    <p>Lucruri concrete care lipsesc din procesul actual — nu probleme abstracte.</p>
+
+    <div class="gaps-grid">
+      <div class="gap-card">
+        <div class="gap-num">1</div>
+        <div class="gap-body">
+          <strong>Zero outbound activ</strong>
+          <p>Nu există niciun proces structurat de contactare a companiilor care se potrivesc. Clienții vin doar dacă sunt deja în rețeaua Madalinei.</p>
+        </div>
+      </div>
+      <div class="gap-card">
+        <div class="gap-num">2</div>
+        <div class="gap-body">
+          <strong>Niciun CRM sau pipeline vizibil</strong>
+          <p>Relațiile trăiesc în memoria Madalinei. Nu există o înregistrare a cine este prospect, la ce stadiu e și care e pasul următor.</p>
+        </div>
+      </div>
+      <div class="gap-card">
+        <div class="gap-num">3</div>
+        <div class="gap-body">
+          <strong>Conținutul nu generează lead-uri</strong>
+          <p>6 articole de blog pe an, toate recapuri de evenimente. LinkedIn sporadic. Cu 26.831 de urmăritori, distribuția există — sistemul lipsește.</p>
+        </div>
+      </div>
+      <div class="gap-card">
+        <div class="gap-num">4</div>
+        <div class="gap-body">
+          <strong>Comunitatea nu se convertește singură</strong>
+          <p>Membrii individuali la €350/an care lucrează la companii mari nu sunt identificați și activați. Conversia se face de la sine, fără intervenție.</p>
+        </div>
+      </div>
+      <div class="gap-card">
+        <div class="gap-num">5</div>
+        <div class="gap-body">
+          <strong>Niciun program de parteneri referenți</strong>
+          <p>ISM UK, Business Days, Beyond Business School — relații instituționale reale, fără mecanism formal de referral. Intro-urile calde se întâmplă întâmplător.</p>
+        </div>
+      </div>
+      <div class="gap-card">
+        <div class="gap-num">6</div>
+        <div class="gap-body">
+          <strong>Madalina este singurul motor de BD</strong>
+          <p>Sandra gestionează evenimentele. Alina gestionează livrarea. Nimeni nu vânează, nu califică lead-uri sau nu gestionează pipeline-ul în afară de tine.</p>
+        </div>
+      </div>
+      <div class="gap-card" style="grid-column: 1 / -1;">
+        <div class="gap-num">7</div>
+        <div class="gap-body">
+          <strong>Datele din comunitate nu sunt folosite</strong>
+          <p>Sales Trust are date despre prezența la evenimente, tipul de membership și afilierea la companie pentru fiecare membru. Niciuna nu este folosită pentru a identifica prospecți corporativi. Un membru care a participat la 6 evenimente și conduce o echipă de 8 oameni de vânzări la o companie de 200 de persoane este un prospect fierbinte — dar nimic nu îl semnalează ca atare.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SECTION 3 — SOLUTION -->
+  <div class="section">
+    <div class="section-label">Soluția</div>
+    <h2>Ce se construiește, în ordine</h2>
+    <p>Trei faze, fiecare cu un job clar. Prima aduce rezultate în 45 de zile fără niciun contact nou.</p>
+
+    <div class="phases">
+
+      <!-- PHASE 1 -->
+      <div class="phase">
+        <div class="phase-header">
+          <div class="phase-num">1</div>
+          <div class="phase-meta">
+            <div class="phase-tag">Faza 1 · Săptămânile 1–6</div>
+            <h3>Transformăm comunitatea într-o listă de prospecți</h3>
+          </div>
+          <div class="phase-time">Fără contacte noi</div>
+        </div>
+        <div class="phase-body">
+          <p>
+            Ai deja datele. Fiecare profil de membru, fiecare prezență la eveniment, fiecare
+            afiliere la companie. Stau în Luma și în memoria ta. Prima fază construiește un sistem
+            care citește toate acestea și îți spune <strong>pe cine să suni săptămâna asta</strong>.
+          </p>
+          <div class="what-gets-built">
+            <div class="wgb-title">Ce se construiește</div>
+            <ul>
+              <li>Import lista de membri în Clay, îmbogățit cu dimensiunea companiei, senioritatea și activitatea pe LinkedIn</li>
+              <li>Model de scoring: frecvența participării + dimensiunea companiei + titlul + durata pe membership individual = scor de pregătire corporativă</li>
+              <li>Raport săptămânal: top 15–20 membri care arată exact ca niște clienți corporativi dar nu s-au convertit încă</li>
+              <li>Trigger automat: oricine a participat la 3+ evenimente dar rămâne pe membership individual primește un mesaj scurt și personal de la Sandra</li>
+            </ul>
+          </div>
+          <div class="phase-result">
+            <span class="icon">✅</span>
+            <p><strong>Ce vei vedea în 45 de zile:</strong> 40–60 de membri identificați ca gata pentru o conversație corporativă. Nu mai ghicești pe cine să contactezi — ai o listă clară în fiecare săptămână.</p>
+          </div>
+          <p style="margin-top:14px; font-size:13px; color:var(--gray-lt);">
+            Cost instrument: Clay €149/lună. Timpul Sandrei: ~2 ore pe săptămână pentru a revizui lista și aproba outreach-ul.
+          </p>
+        </div>
+      </div>
+
+      <!-- PHASE 2 -->
+      <div class="phase">
+        <div class="phase-header">
+          <div class="phase-num">2</div>
+          <div class="phase-meta">
+            <div class="phase-tag">Faza 2 · Săptămânile 4–10</div>
+            <h3>Facem LinkedIn să funcționeze ca un canal, nu doar ca o prezență</h3>
+          </div>
+          <div class="phase-time">26.831 urmăritori activați</div>
+        </div>
+        <div class="phase-body">
+          <p>
+            Ai 26.831 de urmăritori — o distribuție pe care majoritatea consultanților români
+            ar da mult să o aibă. Acum postezi când ai timp, ceea ce înseamnă că algoritmul
+            te tratează ca pe un utilizator ocazional. Asta se schimbă.
+          </p>
+          <div class="what-gets-built">
+            <div class="wgb-title">Ce se construiește</div>
+            <ul>
+              <li>Sistem de conținut: tu vorbești 10 minute (mesaj vocal sau bullet points) — se transformă în post formatat, tu editezi în 10 minute înainte să apară</li>
+              <li>Calendar editorial: 3 postări pe săptămână, formate rotationale — carousel, studiu de caz, perspectivă contrariană, sondaj</li>
+              <li>Top 2 postări pe lună amplificate prin LinkedIn Thought Leader Ads — buget €500–800/lună, targetat pe Directori de Vânzări, CEO și COO la companii de 50–500 angajați din pharma, FMCG, tech, telecom</li>
+              <li>Newsletter LinkedIn lunar: "B2B Sales Intelligence România" — un insight din comunitatea Sales Trust pe care orice lider de vânzări îl poate folosi imediat</li>
+            </ul>
+          </div>
+          <div class="phase-result">
+            <span class="icon">✅</span>
+            <p><strong>Ce vei vedea până în luna 3:</strong> Postare consistentă de 3x pe săptămână. DM-uri inbound de la persoane pe care nu le cunoști, care au găsit Sales Trust printr-o postare. Conținutul tău prospectează la 23:00 când tu nu lucrezi.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- PHASE 3 -->
+      <div class="phase">
+        <div class="phase-header">
+          <div class="phase-num">3</div>
+          <div class="phase-meta">
+            <div class="phase-tag">Faza 3 · Săptămânile 8–14</div>
+            <h3>Outbound controlat pentru companiile din afara rețelei tale</h3>
+          </div>
+          <div class="phase-time">2–3 conversații noi/lună</div>
+        </div>
+        <div class="phase-body">
+          <p>
+            Fazele 1 și 2 lucrează rețeaua existentă. Faza 3 caută companiile care nu au
+            auzit niciodată de Sales Trust. Nu este email de masă — este semi-automatizat,
+            revizuit de om și calibrat pentru piața românească unde căldura precede pitchul.
+          </p>
+          <div class="what-gets-built">
+            <div class="wgb-title">Ce se construiește</div>
+            <ul>
+              <li>Listă de prospecți potrivit cu ICP-ul: Directori de Vânzări, CEO, COO la companii de 50–500 angajați în pharma, FMCG, tech, telecom — industriile unde ai deja studii de caz</li>
+              <li>Secvențe LinkedIn via Expandi: conectare → 2 zile → mesaj care face referire la ceva specific despre ei → un follow-up dacă nu există răspuns</li>
+              <li>Strat de email GDPR-conform via Apollo: 4 atingeri, primul email sub 80 de cuvinte, un singur CTA, personalizare din activitatea LinkedIn a prospectului</li>
+              <li>Setup CRM HubSpot (gratuit): fiecare prospect are un stadiu și o acțiune următoare — tot pipeline-ul vizibil în 30 de secunde</li>
+            </ul>
+          </div>
+          <div class="phase-result">
+            <span class="icon">✅</span>
+            <p><strong>Ce vei vedea până în luna 4:</strong> 20–30 de companii noi contactate pe lună. La o rată de răspuns de 7–10%, înseamnă 2–3 conversații de discovery lunar cu persoane care nu erau în rețeaua ta.</p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- SECTION 4 — COST -->
+  <div class="section">
+    <div class="section-label">Investiție</div>
+    <h2>Costul complet al sistemului</h2>
+    <p>Toate instrumentele necesare pentru cele 3 faze — costul total pe lună.</p>
+
+    <table class="cost-table">
+      <thead>
+        <tr>
+          <th>Instrument</th>
+          <th>Ce face</th>
+          <th>Cost / lună</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><span class="tool-name">Clay</span></td>
+          <td><span class="tool-use">Îmbogățire listă membri + scoring prospecți</span></td>
+          <td><span class="cost-val">€149</span></td>
+        </tr>
+        <tr>
+          <td><span class="tool-name">Expandi</span></td>
+          <td><span class="tool-use">Automatizare outreach LinkedIn — sigur, cu timing aleatoriu</span></td>
+          <td><span class="cost-val">€99</span></td>
+        </tr>
+        <tr>
+          <td><span class="tool-name">Apollo</span></td>
+          <td><span class="tool-use">Date de contact verificate + secvențe email outbound</span></td>
+          <td><span class="cost-val">€99</span></td>
+        </tr>
+        <tr>
+          <td><span class="tool-name">Instantly</span></td>
+          <td><span class="tool-use">Livrare email cu reputație bună a domeniului</span></td>
+          <td><span class="cost-val">€49</span></td>
+        </tr>
+        <tr>
+          <td><span class="tool-name">HubSpot CRM</span></td>
+          <td><span class="tool-use">Pipeline management, tracking conversații</span></td>
+          <td><span class="cost-val">€0</span></td>
+        </tr>
+        <tr>
+          <td><span class="tool-name">LinkedIn Thought Leader Ads</span></td>
+          <td><span class="tool-use">Amplificare postări performante la ICP-ul exact</span></td>
+          <td><span class="cost-val">€500–800</span></td>
+        </tr>
+      </tbody>
+      <tfoot>
+        <tr>
+          <td colspan="2"><strong>Total sistem pe lună</strong></td>
+          <td><strong>€896–1.196</strong></td>
+        </tr>
+      </tfoot>
+    </table>
+
+    <div class="math-box">
+      <div class="math-item">
+        <div class="math-label">Cost sistem / lună</div>
+        <div class="math-num">~€1.000</div>
+        <div class="math-desc">Toate instrumentele incluse</div>
+      </div>
+      <div class="math-item">
+        <div class="math-label">Un program ISM (cel mai mic)</div>
+        <div class="math-num">€4.450</div>
+        <div class="math-desc">Per persoană, 6 niveluri disponibile</div>
+      </div>
+      <div class="math-item">
+        <div class="math-label">Un contract corporate bespoke</div>
+        <div class="math-num">€8–15k</div>
+        <div class="math-desc">Program multi-sesiune, per companie</div>
+      </div>
+      <div class="math-item">
+        <div class="math-label">Membership corporate anual</div>
+        <div class="math-num">€2.750</div>
+        <div class="math-desc">Per companie, reînnoibil</div>
+      </div>
+      <hr class="math-divider" />
+      <div class="math-conclusion">
+        Un singur client ISM închis acoperă costul întregului sistem în luna în care se semnează.
+        Sistemul rulează în continuare și generează următorul client — fără costuri suplimentare.
+      </div>
+    </div>
+  </div>
+
+  <!-- SECTION 5 — 90 DAYS -->
+  <div class="section">
+    <div class="section-label">Cum arată la 90 de zile</div>
+    <h2>Trei fluxuri active simultan</h2>
+    <p>Sandra operează sistemul zilnic. Tu revizuiești raportul de prospecți luni (30 de minute) și iei apelurile de discovery care par potrivite.</p>
+
+    <div class="streams">
+      <div class="stream-card">
+        <div class="stream-icon">👥</div>
+        <div class="stream-body">
+          <h4>Din comunitate</h4>
+          <p>15–20 de membri cu potențial corporativ identificați și în nurture în fiecare lună. Membrii individuali la companii mari intră automat într-o secvență de activare dacă au participat la 3+ evenimente fără să fi trecut la membership corporativ.</p>
+        </div>
+      </div>
+      <div class="stream-card">
+        <div class="stream-icon">💼</div>
+        <div class="stream-body">
+          <h4>De pe LinkedIn</h4>
+          <p>Postare constantă de 3x pe săptămână cu amplificare plătită — reach real la 200–300k decidenți din industriile tale. DM-uri inbound de la persoane care au găsit Sales Trust prin conținut. Newsletter cu bază de abonați în creștere cu 50–100 lunar.</p>
+        </div>
+      </div>
+      <div class="stream-card">
+        <div class="stream-icon">📡</div>
+        <div class="stream-body">
+          <h4>Din outbound</h4>
+          <p>2–3 conversații de discovery pe lună cu companii care se potrivesc cu profilul tău de client dar nu erau în rețeaua ta. Până în luna 6, ai 10–15 conversații active în CRM în orice moment.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CTA -->
+  <div class="cta-section">
+    <h2>Ce e necesar pentru a începe</h2>
+    <p>
+      Un singur apel pentru a clarifica trei lucruri. Faza 1 poate fi live în două săptămâni.
+      Primul raport de scoring al comunității ajunge în 30 de zile.
+    </p>
+    <div class="cta-questions">
+      <div class="cta-q-title">3 întrebări pentru apelul inițial</div>
+      <ol>
+        <li>Ce CRM folosești în prezent — chiar și un spreadsheet este un punct de pornire.</li>
+        <li>Are Sandra 2 ore pe săptămână pentru a opera outreach-ul, sau construim sistemul astfel încât tu să faci revizia direct?</li>
+        <li>Care sunt cele două industrii pe care vrei să le prioritizezi pentru outbound-ul din Faza 3?</li>
+      </ol>
+    </div>
+  </div>
+
+</div>
+
+<div class="footer">
+  Pregătit pentru Sales Trust · Mai 2026 · Confidențial
+</div>
+
+</body>
+</html>
